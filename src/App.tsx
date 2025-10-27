@@ -95,9 +95,9 @@ function App() {
 
   return (
     <Router>
-      <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-4">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 text-gray-900 dark:text-gray-100 p-4 md:p-6">
         <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <Routes>
             <Route
               path="/"
@@ -105,8 +105,9 @@ function App() {
                 <>
                   <button
                     onClick={openAddNoteModal}
-                    className="mb-4 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-md transition duration-300"
+                    className="mb-6 bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center gap-2"
                   >
+                    <span className="text-xl">+</span>
                     Add New Note
                   </button>
 
@@ -123,12 +124,12 @@ function App() {
                     />
                   </Modal>
 
-                  <div className="flex flex-col sm:flex-row justify-between mb-4">
+                  <div className="flex flex-col sm:flex-row justify-between mb-6 gap-4">
                     <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
                     <select
                       value={sortOrder}
                       onChange={(e) => setSortOrder(e.target.value as 'newest' | 'oldest')}
-                      className="p-2 border border-gray-300 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-100 ml-0 sm:ml-4 mt-2 sm:mt-0"
+                      className="p-3 border-2 border-gray-200 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
                     >
                       <option value="newest">Sort by Newest</option>
                       <option value="oldest">Sort by Oldest</option>
